@@ -1,8 +1,8 @@
 {
- "run_at": "2026-12-17T18:03+09:00",
+ "run_at": "2026-12-18T07:53+09:00",
  "written": true,
  "indicators": 15,
- "ok": 16,
+ "ok": 15,
  "total": 16,
  "rows": {
   "bok": {
@@ -20,10 +20,10 @@
    "note": null
   },
   "usdkrw_today": {
-   "ok": true,
-   "n": 1,
-   "last": "2026-12-17",
-   "error": null,
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "당일 고시 전(11시 이전) 또는 휴일",
    "note": "수출입은행 당일 고시"
   },
   "usdkrw": {
@@ -35,42 +35,42 @@
   },
   "fed": {
    "ok": true,
-   "n": 6575,
-   "last": "2026-12-16",
+   "n": 6576,
+   "last": "2026-12-17",
    "error": null,
    "note": null
   },
   "sofr": {
    "ok": true,
-   "n": 2174,
-   "last": "2026-12-15",
+   "n": 2175,
+   "last": "2026-12-16",
    "error": null,
    "note": null
   },
   "sofr30": {
    "ok": true,
-   "n": 1697,
-   "last": "2026-12-16",
+   "n": 1698,
+   "last": "2026-12-17",
    "error": null,
    "note": null
   },
   "sofr90": {
    "ok": true,
-   "n": 1697,
-   "last": "2026-12-16",
+   "n": 1698,
+   "last": "2026-12-17",
    "error": null,
    "note": null
   },
   "sofr180": {
    "ok": true,
-   "n": 1697,
-   "last": "2026-12-16",
+   "n": 1698,
+   "last": "2026-12-17",
    "error": null,
    "note": null
   },
   "kcci": {
    "ok": true,
-   "n": 4,
+   "n": 206,
    "last": "2026-12-14",
    "error": null,
    "note": null
@@ -174,6 +174,12 @@
    "GET"
   ],
   "sh_tank_alt": [
+   "sDay",
+   "eDay",
+   "%Y-%m-%d",
+   "GET"
+  ],
+  "kcci": [
    "sDay",
    "eDay",
    "%Y-%m-%d",
