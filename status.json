@@ -1,0 +1,127 @@
+{
+ "run_at": "2026-12-17T17:40+09:00",
+ "written": true,
+ "indicators": 8,
+ "ok": 8,
+ "total": 15,
+ "rows": {
+  "bok": {
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "URLError: <urlopen error timed out>",
+   "note": "표시 안 됨"
+  },
+  "kdb1y": {
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "URLError: <urlopen error timed out>",
+   "note": "표시 안 됨"
+  },
+  "usdkrw": {
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "URLError: <urlopen error timed out>",
+   "note": "표시 안 됨"
+  },
+  "fed": {
+   "ok": true,
+   "n": 6575,
+   "last": "2026-12-16",
+   "error": null,
+   "note": null
+  },
+  "sofr": {
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "HTTPError: HTTP Error 400: Bad Request",
+   "note": "표시 안 됨"
+  },
+  "sofr30": {
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "RuntimeError: 평균 SOFR 수신 실패: HTTPError: HTTP Error 400: Bad Request",
+   "note": "표시 안 됨"
+  },
+  "sofr90": {
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "RuntimeError: 평균 SOFR 수신 실패: HTTPError: HTTP Error 400: Bad Request",
+   "note": "표시 안 됨"
+  },
+  "sofr180": {
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "RuntimeError: 평균 SOFR 수신 실패: HTTPError: HTTP Error 400: Bad Request",
+   "note": "표시 안 됨"
+  },
+  "kcci": {
+   "ok": true,
+   "n": 4,
+   "last": "2026-12-14",
+   "error": null,
+   "note": null
+  },
+  "kdci": {
+   "ok": true,
+   "n": 6,
+   "last": "2026-12-17",
+   "error": null,
+   "note": null
+  },
+  "nb_bulk": {
+   "ok": true,
+   "n": 4,
+   "last": "2026-12-10",
+   "error": null,
+   "note": null
+  },
+  "nb_tank": {
+   "ok": true,
+   "n": 4,
+   "last": "2026-12-10",
+   "error": null,
+   "note": null
+  },
+  "sh_bulk": {
+   "ok": true,
+   "n": 4,
+   "last": "2026-12-10",
+   "error": null,
+   "note": null
+  },
+  "sh_tank": {
+   "ok": true,
+   "n": 4,
+   "last": "2026-12-10",
+   "error": null,
+   "note": null
+  },
+  "brent": {
+   "ok": true,
+   "n": 6531,
+   "last": "2026-12-15",
+   "error": null,
+   "note": null
+  }
+ },
+ "raw": {
+  "kcci": "<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html lang=\"ko-KR\">\n\n<head>\n\t\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<script>\n\tvar yh = {\n\t\t\"mId\": \"0304000000\",\n\t\t\"menuName\": \"컨테이너선운임지수\",\n\t\t\"programUrl\": \"/kcci/gridList.do\",\n\t\t\"siteCode\": \"shippinginfo\",\n\t\t\"siteCodeFull\": \"shippinginfo\",\n\t\t\"error\": \"\",\n\t\t\"contextPath\": \"/ebz\"\n\t};\n</script>\n\n\n\n\n\n\t\n\t\n\t\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <!--favicon--> \n    <link rel=\"shortcut icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"apple-touch-icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n\n\t\n\t \n\t \n\t\n\t   \n\t\t \n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t\t\n\t\t  \n\t   \n\t\t \n\t\t\t\n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t  \n\t\n\n\t\n\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\n\t\t\t<!-- 0301000000 건화물선운임지수 -->\n\t\t\t\n\t\t\t<!-- 0304000000 컨테이너선운임지수 -->\n\t\t\t\n\t\t\t\n\t\t\t<!-- 0306000000 KOBC 항만물류지표 -->\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t   \t\t<title>Timeseries & Graphs >  컨테이너선운임지수 > 운임지수/지표  > 해양정보서비스</title>\n\t    \n\t\t\n\t\t\n\t\t\n\t\t\n\t    \n\t\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/import.css\" type=\"text/css\">\n    <link rel=\"sty",
+  "kdci": "<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html lang=\"ko-KR\">\n\n<head>\n\t\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<script>\n\tvar yh = {\n\t\t\"mId\": \"0301000000\",\n\t\t\"menuName\": \"건화물선운임지수\",\n\t\t\"programUrl\": \"/kdci/gridList.do\",\n\t\t\"siteCode\": \"shippinginfo\",\n\t\t\"siteCodeFull\": \"shippinginfo\",\n\t\t\"error\": \"\",\n\t\t\"contextPath\": \"/ebz\"\n\t};\n</script>\n\n\n\n\n\n\t\n\t\n\t\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <!--favicon--> \n    <link rel=\"shortcut icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"apple-touch-icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n\n\t\n\t \n\t \n\t\n\t   \n\t\t \n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t\t\n\t\t  \n\t   \n\t\t \n\t\t\t\n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t  \n\t\n\n\t\n\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\n\t\t\t<!-- 0301000000 건화물선운임지수 -->\n\t\t\t\n\t\t\t<!-- 0304000000 컨테이너선운임지수 -->\n\t\t\t\n\t\t\t\n\t\t\t<!-- 0306000000 KOBC 항만물류지표 -->\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t\t\t\n\t   \t\t<title>KOBC Drybulk Composite Index >  건화물선운임지수 > 운임지수/지표  > 해양정보서비스</title>\n\t    \n\t\t\n\t\t\n\t\t\n\t\t\n\t    \n\t\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/import.css\" type=\"text/css\">\n    <link r",
+  "nb_bulk": "<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html lang=\"ko-KR\">\n\n<head>\n\t\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<script>\n\tvar yh = {\n\t\t\"mId\": \"0401000000\",\n\t\t\"menuName\": \"신조선가\",\n\t\t\"programUrl\": \"/sln/gridList.do\",\n\t\t\"siteCode\": \"shippinginfo\",\n\t\t\"siteCodeFull\": \"shippinginfo\",\n\t\t\"error\": \"\",\n\t\t\"contextPath\": \"/ebz\"\n\t};\n</script>\n\n\n\n\n\n\t\n\t\n\t\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <!--favicon--> \n    <link rel=\"shortcut icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"apple-touch-icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n\n\t\n\t \n\t \n\t\n\t   \n\t\t \n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t\t\n\t\t  \n\t   \n\t\t \n\t\t\t\n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t  \n\t\n\n\t\n\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t \n\t\t       \n\t\t\t\t\n\t\t\t\n\t   \t\t<title>BULKER >  신조선가 > 선가정보  > 해양정보서비스</title>\n\t    \n\t\t\n\t\t\n\t\t\n\t    \n\t\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/import.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/swiper.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/slick.min.css\" type=\"text/css\"> \n    ",
+  "nb_tank": "<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html lang=\"ko-KR\">\n\n<head>\n\t\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<script>\n\tvar yh = {\n\t\t\"mId\": \"0401000000\",\n\t\t\"menuName\": \"신조선가\",\n\t\t\"programUrl\": \"/sln/gridList.do\",\n\t\t\"siteCode\": \"shippinginfo\",\n\t\t\"siteCodeFull\": \"shippinginfo\",\n\t\t\"error\": \"\",\n\t\t\"contextPath\": \"/ebz\"\n\t};\n</script>\n\n\n\n\n\n\t\n\t\n\t\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <!--favicon--> \n    <link rel=\"shortcut icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"apple-touch-icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n\n\t\n\t \n\t \n\t\n\t   \n\t\t \n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t\t\n\t\t  \n\t   \n\t\t \n\t\t\t\n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t  \n\t\n\n\t\n\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\t \n\t\t       \n\t\t\t\n\t   \t\t<title>TANKER >  신조선가 > 선가정보  > 해양정보서비스</title>\n\t    \n\t\t\n\t\t\n\t\t\n\t    \n\t\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/import.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/swiper.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/slick.min.css\" type=\"text/css\"> \n    ",
+  "sh_bulk": "<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html lang=\"ko-KR\">\n\n<head>\n\t\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<script>\n\tvar yh = {\n\t\t\"mId\": \"0402000000\",\n\t\t\"menuName\": \"중고선가\",\n\t\t\"programUrl\": \"/slo/gridList.do\",\n\t\t\"siteCode\": \"shippinginfo\",\n\t\t\"siteCodeFull\": \"shippinginfo\",\n\t\t\"error\": \"\",\n\t\t\"contextPath\": \"/ebz\"\n\t};\n</script>\n\n\n\n\n\n\t\n\t\n\t\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <!--favicon--> \n    <link rel=\"shortcut icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"apple-touch-icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n\n\t\n\t \n\t \n\t\n\t   \n\t\t \n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t\t\n\t\t  \n\t   \n\t\t \n\t\t\t\n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t  \n\t\n\n\t\n\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\t \n\t\t       \n\t\t\t\t\n\t\t\t\n\t   \t\t<title>BULKER >  중고선가 > 선가정보  > 해양정보서비스</title>\n\t    \n\t\t\n\t\t\n\t\t\n\t    \n\t\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/import.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/swiper.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/slick.min.css\" type=\"text/css\"> \n    ",
+  "sh_tank": "<!DOCTYPE html>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<html lang=\"ko-KR\">\n\n<head>\n\t\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<script>\n\tvar yh = {\n\t\t\"mId\": \"0402000000\",\n\t\t\"menuName\": \"중고선가\",\n\t\t\"programUrl\": \"/slo/gridList.do\",\n\t\t\"siteCode\": \"shippinginfo\",\n\t\t\"siteCodeFull\": \"shippinginfo\",\n\t\t\"error\": \"\",\n\t\t\"contextPath\": \"/ebz\"\n\t};\n</script>\n\n\n\n\n\n\t\n\t\n\t\n    <meta charset=\"utf-8\">\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <!--favicon--> \n    <link rel=\"shortcut icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n    <link rel=\"apple-touch-icon\" href=\"/ebz/shippinginfo/images/common/favicon.ico\">\n\n\t\n\t \n\t \n\t\n\t   \n\t\t \n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t\t\n\t\t  \n\t   \n\t\t \n\t\t\t\n\t\t\t \n\t\t\t\t\n\t\t\t\n\t\t  \n\t\n\n\t\n\t\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\t\n\t\t\t\n\t\t\t\t\n\t\t\t\t\n\t\t\t\t\t \n\t\t       \n\t\t\t\n\t   \t\t<title>TANKER >  중고선가 > 선가정보  > 해양정보서비스</title>\n\t    \n\t\t\n\t\t\n\t\t\n\t    \n\t\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/import.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/swiper.css\" type=\"text/css\">\n    <link rel=\"stylesheet\" href=\"/ebz/shippinginfo/css/slick.min.css\" type=\"text/css\"> \n    "
+ },
+ "keys_present": {
+  "ECOS_KEY": true,
+  "FRED_KEY": true,
+  "EXIM_KEY": true
+ }
+}
