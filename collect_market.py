@@ -142,11 +142,19 @@ KOBC_PRICE = {   # 신조선가 mId=0401000000 · 중고선가 mId=0402000000, �
     ("sh", "건화물선"): "https://www.kobc.or.kr/ebz/shippinginfo/slo/gridList.do?mId=0402000000",
     ("sh", "유조선"):   "https://www.kobc.or.kr/ebz/shippinginfo/sto/gridList.do?mId=0402000000",
 }
-KOBC_ALT = {("sh", "유조선"): ["https://www.kobc.or.kr/ebz/shippinginfo/slo/gridList.do?mId=0402000000&tab=tanker",
-                             "https://www.kobc.or.kr/ebz/shippinginfo/stn/gridList.do?mId=0402000000"]}
+KOBC_ALT = {("sh", "유조선"): []}
+def kobc_discover_links(raw, mid):
+    """페이지 안의 같은 메뉴(mId) 탭 링크를 모두 찾음 — 중고선가 TANKER 탭 주소 추적용"""
+    links = re.findall(r'href=["\']([^"\']*gridList\.do\?mId=' + mid + r'[^"\']*)', raw)
+    out = []
+    for h in links:
+        h = h.replace("&amp;", "&")
+        full = h if h.startswith("http") else "https://www.kobc.or.kr" + (h if h.startswith("/") else "/ebz/shippinginfo/" + h)
+        if full not in out: out.append(full)
+    return out
 # 과거 이력 요청용 날짜 파라미터 후보(첫 성공 조합을 status.json 에 기록해 다음 실행부터 바로 사용)
-KOBC_DATE_PARAMS = [("sDate", "eDate"), ("startDate", "endDate"), ("strtDt", "endDt"), ("searchStartDate", "searchEndDate"), ("fromDate", "toDate"), ("startDt", "endDt")]
-KOBC_DATE_FMTS = ["%Y-%m-%d", "%Y%m%d"]
+KOBC_DATE_PARAMS = [("sDay", "eDay"), ("sDate", "eDate"), ("startDate", "endDate"), ("strtDt", "endDt")]
+KOBC_DATE_FMTS = ["%Y-%m-%d", "%Y%m%d", "%Y.%m.%d"]
 KOBC_HIST_START = dt.date(2015, 1, 1)
 DATE_RE = re.compile(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})")
 
@@ -181,18 +189,36 @@ def parse_kobc(raw, tag):
             out["composite"].append([day, nums[0][1]])
             for k, v in nums: out["sub"].setdefault(k, []).append([day, v])
     else:
-        trs = re.findall(r"<tr[^>]*>(.*?)</tr>", raw, re.S)
-        table = [[re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)] for tr in trs]
-        table = [r for r in table if r]
-        head = next((r for r in table if len(r) >= 2 and not DATE_RE.search(r[0])), None) or []
-        for r in table:
-            if len(r) < 2 or not DATE_RE.search(r[0]): continue
-            m = DATE_RE.search(r[0]); day = f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}"
-            v = _num(r[1])
+        tm = re.search(r"<table[^>]*TbCommon[^>]*>(.*?)</table>", raw, re.S) or re.search(r"<table[^>]*>(.*?)</table>", raw, re.S)
+        body = tm.group(1) if tm else raw
+        trs = re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S)
+        def cells(tr):
+            return [(re.sub(r"<[^>]+>", "", c).strip(), int((re.search(r'colspan="?(\d+)', a) or [0, 1])[1]), int((re.search(r'rowspan="?(\d+)', a) or [0, 1])[1]))
+                    for a, c in re.findall(r"<t[dh]([^>]*)>(.*?)</t[dh]>", tr, re.S)]
+        rows = [cells(tr) for tr in trs]
+        hdr = [r for r in rows if r and not DATE_RE.search(r[0][0])][:2]
+        head = []
+        if hdr:
+            top, second = hdr[0], (hdr[1] if len(hdr) > 1 else [])
+            si = 0
+            for name, cs, rs in top:
+                if cs > 1 and second:
+                    for _ in range(cs):
+                        sub_name = second[si][0] if si < len(second) else ""; si += 1
+                        head.append((name + " " + sub_name).strip())
+                elif rs == 1 and second and cs == 1 and si < len(second) and len(second) >= len(top):
+                    head.append((name + " " + second[si][0]).strip()); si += 1
+                else:
+                    head.append(name)
+        for r in rows:
+            vals = [c[0] for c in r]
+            if len(vals) < 2 or not DATE_RE.search(vals[0]): continue
+            m = DATE_RE.search(vals[0]); day = f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}"
+            v = _num(vals[1])
             if v is None: continue
             out["composite"].append([day, v])
-            for h, c in zip(head[1:], r[1:]):
-                vv = _num(c)
+            for i, c in enumerate(vals[1:], 1):
+                vv = _num(c); h = head[i] if i < len(head) else f"col{i}"
                 if vv is not None and h: out["sub"].setdefault(h, []).append([day, vv])
     out["composite"] = sorted({d: v for d, v in out["composite"]}.items())
     out["composite"] = [list(x) for x in out["composite"]]
@@ -209,22 +235,33 @@ def kobc(url, tag):
     raw = get(url, as_json=False, tries=2)
     base = parse_kobc(raw, tag)
     RAW_SNIPPETS[tag + "_form"] = json.dumps(kobc_forms(raw), ensure_ascii=False)
+    mid = url.split("mId=")[-1].split("&")[0]
+    RAW_SNIPPETS[tag + "_links"] = json.dumps(kobc_discover_links(raw, mid), ensure_ascii=False)
+    if tag == "sh_bulk":
+        KOBC_ALT[("sh", "유조선")] = [u for u in kobc_discover_links(raw, mid) if "/slo/" not in u] + ["https://www.kobc.or.kr/ebz/shippinginfo/sto/gridList.do?mId=0402000000"]
     # 과거 이력: 직전 실행에서 성공한 파라미터 조합 우선, 없으면 후보 탐색
     best, best_combo = base, None
     combos = []
     known = (PREV_STATUS.get("kobc_params") or {}).get(tag)
-    if known: combos.append(tuple(known))
+    if known: combos.append(tuple(known[:3]))
+    known_method = known[3] if known and len(known) > 3 else None
     for a, b in KOBC_DATE_PARAMS:
         for f in KOBC_DATE_FMTS:
             if (a, b, f) not in combos: combos.append((a, b, f))
-    for a, b, f in combos[: (1 if known else 8)]:
-        try:
-            q = urllib.parse.urlencode({a: KOBC_HIST_START.strftime(f), b: TODAY.strftime(f)})
-            d = parse_kobc(get(url + "&" + q, as_json=False), tag + "_hist")
-            if len(d["composite"]) > len(best["composite"]) + 2:
-                best, best_combo = d, [a, b, f]
-                if len(d["composite"]) > 50: break
-        except Exception: continue
+    for a, b, f in combos[: (1 if known else 9)]:
+        for method in ((known_method,) if known_method and (a, b, f) == tuple(known[:3]) else ("GET", "POST")):
+            try:
+                q = urllib.parse.urlencode({a: KOBC_HIST_START.strftime(f), b: TODAY.strftime(f), "mId": url.split("mId=")[-1]})
+                if method == "GET": raw2 = get(url + "&" + q, as_json=False)
+                else:
+                    req = urllib.request.Request(url, data=q.encode(), headers=dict(UA, **{"Content-Type": "application/x-www-form-urlencoded"}))
+                    with urllib.request.urlopen(req, timeout=40) as r: raw2 = r.read().decode("utf-8", "replace")
+                d = parse_kobc(raw2, tag + "_hist")
+                if len(d["composite"]) > len(best["composite"]) + 2:
+                    best, best_combo = d, [a, b, f, method]
+                    break
+            except Exception: continue
+        if best_combo and len(best["composite"]) > 50: break
     if best_combo: KOBC_PARAMS_FOUND[tag] = best_combo
     best["_n_default"] = len(base["composite"])
     return best
@@ -334,13 +371,15 @@ def main():
     def price(kind, typ, key, label, short):
         def fn():
             d = kobc(KOBC_PRICE[(kind, typ)], key)
-            if kind == "sh" and I.get("nb_" + ("bulk" if typ == "건화물선" else "tank")):
-                nb = I["nb_" + ("bulk" if typ == "건화물선" else "tank")]["series"]
-                if d["composite"] and [x for x in d["composite"] if x in nb] == d["composite"]:
+            if kind == "sh":
+                nbk = "nb_" + ("bulk" if typ == "건화물선" else "tank")
+                nb = (I.get(nbk) or {}).get("series") or []
+                same_as_nb = bool(d["composite"]) and all(x in nb for x in d["composite"])
+                if not d["composite"] or same_as_nb:
                     for alt in KOBC_ALT.get((kind, typ), []):
                         try:
                             d2 = kobc(alt, key + "_alt")
-                            if d2["composite"] and d2["composite"] != d["composite"]: d = d2; break
+                            if d2["composite"] and not all(x in nb for x in d2["composite"]): d = d2; break
                         except Exception: continue
             subs = d["sub"] or ({"대표": d["composite"]} if d["composite"] else {})
             m = manual.get(key) or {}
@@ -348,7 +387,7 @@ def main():
             if not subs: raise RuntimeError("선가 표 파싱 결과 0건 — status.json raw 조각 확인")
             return subs
         def build(subs):
-            lead = next(iter(subs))
+            lead = next((k for k in subs if kind == "sh" and ("5Y" in k.upper() or "5년" in k)), next(iter(subs)))
             return ind(label, "USD M", "W", "line", subs[lead], "한국해양진흥공사 선가정보", 2, sub=subs, note=f"대표: {lead}", short=short)
         return attempt(key, fn, build)
     I["nb_bulk"] = price("nb", "건화물선", "nb_bulk", "건화물선 신조선가", "신조 건화물선")
