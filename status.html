@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMF 해운금융정보 — 연동 상태</title>
+<style>
+body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;background:#f4f6fa;color:#1d2a44;margin:0;padding:24px}
+.w{max-width:980px;margin:0 auto}h1{font-size:20px;color:#14234f;margin:0 0 4px}.sub{color:#5a6b82;font-size:13px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 10px;color:#14234f}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid #edf1f6;text-align:left;vertical-align:top}th{background:#f7f9fc;color:#14234f}
+.ok{color:#2e8b57;font-weight:800}.bad{color:#b23a3a;font-weight:800}.mute{color:#8a97a8}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#f7f9fc;border-radius:10px;padding:10px 14px;min-width:150px}.kpi b{display:block;font-size:20px;color:#14234f}.kpi span{font-size:12px;color:#5a6b82}
+pre{background:#f7f9fc;border:1px solid #edf1f6;border-radius:8px;padding:10px;font-size:11px;overflow:auto;max-height:220px;white-space:pre-wrap}
+code{background:#f1f4f8;padding:1px 5px;border-radius:4px}
+</style></head><body><div class="w">
+<h1>GMF 해운금융정보 — 연동 상태</h1>
+<div class="sub">이 페이지 주소가 열리면 GitHub Pages 공개가 된 것입니다. 홈페이지는 같은 폴더의 <code>market.json</code> · <code>news.json</code>을 읽습니다.</div>
+<div class="card"><h2>지표 수집 (collect_market.py)</h2><div id="m" class="mute">불러오는 중…</div></div>
+<div class="card"><h2>뉴스 수집 (collect_news.py)</h2><div id="n" class="mute">불러오는 중…</div></div>
+<div class="card"><h2>홈페이지가 읽을 주소</h2><div id="u" style="font-size:13px"></div></div>
+<script>
+const base = location.href.replace(/[^/]*$/, '');
+document.getElementById('u').innerHTML = '<div>market.json → <code>'+base+'market.json</code></div><div>news.json → <code>'+base+'news.json</code></div><div class="mute" style="margin-top:6px">홈페이지 설정값(데이터 주소)에는 폴더 주소 <code>'+base+'</code> 를 넣습니다.</div>';
+async function j(u){ const r = await fetch(u+'?t='+Date.now(), {cache:'no-store'}); if(!r.ok) throw new Error(r.status+' '+u); return r.json(); }
+(async()=>{
+  const el=document.getElementById('m');
+  try{
+    const s=await j('status.json');
+    if(s.fatal){ el.innerHTML='<div class="bad">실행 자체가 실패했습니다 ('+s.run_at+')</div><pre>'+s.fatal.replace(/</g,'&lt;')+'</pre>'; return; }
+    let h='<div class="kpi"><div><b>'+s.indicators+'</b><span>기록된 지표</span></div><div><b>'+s.ok+' / '+s.total+'</b><span>항목 성공</span></div><div><b>'+s.run_at.slice(0,16).replace('T',' ')+'</b><span>마지막 실행(KST)</span></div></div>';
+    h+='<div style="margin:8px 0 6px;font-size:12px" class="mute">인증키 등록 여부: '+Object.entries(s.keys_present||{}).map(([k,v])=>k+' '+(v?'등록':'없음')).join(' · ')+'</div>';
+    h+='<table><tr><th>항목</th><th>결과</th><th>건수</th><th>최신일</th><th>비고</th></tr>'+Object.entries(s.rows||{}).map(([k,r])=>'<tr><td>'+k+'</td><td class="'+(r.ok?'ok':'bad')+'">'+(r.ok?'성공':'실패')+'</td><td>'+r.n+'</td><td>'+(r.last||'')+'</td><td>'+((r.error||r.note||'')+'').replace(/</g,'&lt;')+'</td></tr>').join('')+'</table>';
+    const raw=s.raw||{}; const bad=Object.keys(raw).filter(k=>!(s.rows[k]&&s.rows[k].ok));
+    if(bad.length) h+='<div style="margin-top:10px;font-size:12px"><b>응답 형식 확인용 조각</b> (해양진흥공사 페이지 — 실패한 항목만 표시, 이 내용을 복사해 제작자에게 전달하면 파서를 맞출 수 있음)</div>'+bad.map(k=>'<div class="mute" style="font-size:12px;margin-top:6px">'+k+'</div><pre>'+raw[k].replace(/</g,'&lt;')+'</pre>').join('');
+    el.innerHTML=h;
+    try{ const m=await j('market.json'); el.innerHTML+='<div style="margin-top:8px;font-size:12px">market.json 기준일 <b>'+m.asof+'</b> · 갱신 '+m.updated.replace('T',' ')+' · 지표 '+Object.keys(m.ind||{}).length+'개'+(m.sample?' · <span class="bad">예시 데이터</span>':'')+'</div>'; }catch(e){ el.innerHTML+='<div class="bad" style="margin-top:8px;font-size:12px">market.json 없음 — 아직 한 번도 성공하지 못함</div>'; }
+  }catch(e){ el.innerHTML='<div class="bad">status.json 없음 — 아직 실행 전이거나 Pages 미공개 ('+e.message+')</div>'; }
+})();
+(async()=>{
+  const el=document.getElementById('n');
+  try{
+    const s=await j('status_news.json');
+    if(!s.ok){ el.innerHTML='<div class="bad">실패 ('+s.run_at+')</div><pre>'+(s.fatal||'').replace(/</g,'&lt;')+'</pre>'; return; }
+    el.innerHTML='<div class="kpi"><div><b>'+s.shown+'</b><span>표시 기사</span></div><div><b>'+s.articles_today+'</b><span>당일 수집 기사</span></div><div><b>'+s.run_at.slice(0,16).replace('T',' ')+'</b><span>마지막 실행(KST)</span></div></div><div class="mute" style="font-size:12px;margin-top:6px">호출 경로: '+s.via+'</div>';
+  }catch(e){ el.innerHTML='<div class="bad">status_news.json 없음 — 아직 실행 전 ('+e.message+')</div>'; }
+})();
+</script></div></body></html>

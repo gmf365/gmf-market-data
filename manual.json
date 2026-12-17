@@ -1,0 +1,7 @@
+{
+ "_설명": "자동 수집 실패 시 대체값. 담당자가 수기로 넣는 파일. series = [[\"YYYY-MM-DD\", 값], ...], lead = 대표 선형 이름",
+ "nb_bulk": {"lead": "Capesize 180K", "series": []},
+ "nb_tank": {"lead": "VLCC 300K", "series": []},
+ "sh_bulk": {"lead": "Capesize 5년", "series": []},
+ "sh_tank": {"lead": "VLCC 5년", "series": []}
+}
