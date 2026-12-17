@@ -1,0 +1,46 @@
+# GMF 해운금융정보 — 자동 수집 (GitHub Actions, 무료)
+#  · 지표 15개 : 매 영업일 07:30 KST (= 전날 22:30 UTC, 월~금)
+#  · 뉴스      : 매일 12:00 · 18:00 KST (= 03:00 · 09:00 UTC)
+#  · 저장소 Settings → Secrets and variables → Actions 에 ECOS_KEY, FRED_KEY, EXIM_KEY, NAVER_APIHUB_KEY_ID, NAVER_APIHUB_KEY 등록
+#  · 결과(market.json · news.json · status.json)는 main 브랜치에 커밋 → GitHub Pages 가 자동 공개
+name: collect
+on:
+  schedule:
+    - cron: "30 22 * * 0-4"   # 월~금 07:30 KST 지표
+    - cron: "0 3 * * *"       # 12:00 KST 뉴스
+    - cron: "0 9 * * *"       # 18:00 KST 뉴스
+  workflow_dispatch:           # Actions 탭에서 「Run workflow」 버튼으로 수동 실행(첫 연동 확인용)
+permissions:
+  contents: write
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 지표 수집 (07:30 KST 또는 수동)
+        if: github.event.schedule == '30 22 * * 0-4' || github.event_name == 'workflow_dispatch'
+        env:
+          ECOS_KEY: ${{ secrets.ECOS_KEY }}
+          FRED_KEY: ${{ secrets.FRED_KEY }}
+          EXIM_KEY: ${{ secrets.EXIM_KEY }}
+        run: python collect_market.py
+      - name: 뉴스 수집 (12:00 · 18:00 KST 또는 수동)
+        if: github.event.schedule != '30 22 * * 0-4' || github.event_name == 'workflow_dispatch'
+        env:
+          NAVER_APIHUB_KEY_ID: ${{ secrets.NAVER_APIHUB_KEY_ID }}
+          NAVER_APIHUB_KEY: ${{ secrets.NAVER_APIHUB_KEY }}
+          NAVER_ID: ${{ secrets.NAVER_ID }}
+          NAVER_SECRET: ${{ secrets.NAVER_SECRET }}
+        run: python collect_news.py
+      - name: 결과 저장 (커밋)
+        if: always()
+        run: |
+          git config user.name gmf-data-bot && git config user.email data-bot@users.noreply.github.com
+          git add -A market.json news.json status.json status_news.json || true
+          git diff --cached --quiet || git commit -m "data: $(TZ=Asia/Seoul date +%Y-%m-%d_%H:%M)"
+          git push
