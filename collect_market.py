@@ -25,13 +25,23 @@ UA = {"User-Agent": "GMF-market-collector/3.0 (corporate website; project@global
 OUT = "market.json"; STATUS = "status.json"; MANUAL = "manual.json"
 
 STATUS_ROWS = {}        # key -> {ok, n, last, note, error}
+PREV_STATUS = {}        # 직전 실행 status.json (성공한 KOBC 날짜 파라미터 재사용)
+KOBC_PARAMS_FOUND = {}
 RAW_SNIPPETS = {}       # 첫 연동 시 응답 형식 확인용 (KOBC)
 
-def get(url, as_json=True, headers=None):
-    req = urllib.request.Request(url, headers=dict(UA, **(headers or {})))
-    with urllib.request.urlopen(req, timeout=40) as r:
-        raw = r.read().decode("utf-8", "replace")
-    return json.loads(raw) if as_json else raw
+def get(url, as_json=True, headers=None, timeout=40, tries=1):
+    import time
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=dict(UA, **(headers or {})))
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                raw = r.read().decode("utf-8", "replace")
+            return json.loads(raw) if as_json else raw
+        except Exception as e:
+            last = e
+            if i < tries - 1: time.sleep(3 * (i + 1))
+    raise last
 
 def mark(key, series=None, error=None, note=None):
     if error:
@@ -42,7 +52,7 @@ def mark(key, series=None, error=None, note=None):
 # ---------------------------------------------------------------- 한국은행 ECOS
 def ecos_items(stat):
     url = f"https://ecos.bok.or.kr/api/StatisticItemList/{ECOS_KEY}/json/kr/1/1000/{stat}"
-    d = get(url)
+    d = get(url, timeout=60, tries=3)
     if "RESULT" in d: raise RuntimeError(f"ECOS {d['RESULT'].get('CODE')}: {d['RESULT'].get('MESSAGE')}")
     rows = d.get("StatisticItemList", {}).get("row", [])
     return {r["ITEM_NAME"].replace(" ", ""): r["ITEM_CODE"] for r in rows}
@@ -54,7 +64,7 @@ def ecos_find(items, *keywords):
 
 def ecos_series(stat, item, cycle="D"):
     url = f"https://ecos.bok.or.kr/api/StatisticSearch/{ECOS_KEY}/json/kr/1/100000/{stat}/{cycle}/{START}/{END}/{item}"
-    d = get(url)
+    d = get(url, timeout=60, tries=3)
     if "RESULT" in d: raise RuntimeError(f"ECOS {d['RESULT'].get('CODE')}: {d['RESULT'].get('MESSAGE')}")
     out = []
     for r in d.get("StatisticSearch", {}).get("row", []):
@@ -86,14 +96,42 @@ def fred(series):
     return [[o["date"], float(o["value"])] for o in d["observations"] if o["value"] not in (".", "")]
 
 # ---------------------------------------------------------------- 뉴욕연준 (키 불필요)
-def nyfed_sofr(n=3000):
-    d = get(f"https://markets.newyorkfed.org/api/rates/secured/sofr/last/{n}.json")["refRates"]
-    return sorted([[x["effectiveDate"], float(x["percentRate"])] for x in d])
+NYFED = "https://markets.newyorkfed.org/api/rates/secured/{kind}/search.json?startDate=2018-04-02&endDate=" + TODAY.isoformat() + "&type=rate"
+def _nyfed(kind):
+    try: d = get(NYFED.format(kind=kind), tries=2)["refRates"]
+    except Exception: d = get(f"https://markets.newyorkfed.org/api/rates/secured/{kind}/last/500.json", tries=2)["refRates"]
+    return sorted(d, key=lambda x: x["effectiveDate"])
 
-def nyfed_sofr_avg(n=3000):
-    d = sorted(get(f"https://markets.newyorkfed.org/api/rates/secured/sofrai/last/{n}.json")["refRates"], key=lambda x: x["effectiveDate"])
+def nyfed_sofr():
+    return [[x["effectiveDate"], float(x["percentRate"])] for x in _nyfed("sofr") if x.get("percentRate") not in (None, "")]
+
+def nyfed_sofr_avg():
+    d = _nyfed("sofrai")
     pick = lambda k: [[x["effectiveDate"], float(x[k])] for x in d if x.get(k) not in (None, "")]
     return pick("average30day"), pick("average90day"), pick("average180day")
+
+# ---------------------------------------------------------------- 대체 출처 (ECOS 접속 불가 시)
+def bis_policy_rate_kr():
+    """BIS 중앙은행 정책금리(일별) — 한국. CSV: 날짜,값"""
+    raw = get("https://stats.bis.org/api/v1/data/WS_CBPOL/D.KR/all?format=csv", as_json=False, tries=2)
+    lines = raw.splitlines()
+    head = [c.strip().strip('"').upper() for c in lines[0].split(",")] if lines else []
+    ti = head.index("TIME_PERIOD") if "TIME_PERIOD" in head else None
+    vi = head.index("OBS_VALUE") if "OBS_VALUE" in head else None
+    out = []
+    for ln in lines[1:]:
+        cells = [c.strip().strip('"') for c in ln.split(",")]
+        if ti is not None and vi is not None and len(cells) > max(ti, vi):
+            day, val = cells[ti], cells[vi]
+        else:
+            day = next((c for c in cells if re.fullmatch(r"\d{4}-\d{2}-\d{2}", c)), None)
+            val = cells[cells.index(day) + 1] if day and cells.index(day) + 1 < len(cells) else None
+        if not day or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day): continue
+        try: out.append([day, float(val)])
+        except (TypeError, ValueError): pass
+    out = [list(x) for x in sorted({d: v for d, v in out}.items())]
+    if not out: raise RuntimeError("BIS 정책금리 CSV 파싱 0건")
+    return out
 
 # ---------------------------------------------------------------- 한국해양진흥공사 해운정보서비스 (공공데이터포털 15131881·15131503 등록 제공 URL)
 KOBC_KCCI = "https://www.kobc.or.kr/ebz/shippinginfo/timeseries/gridList.do?mId=0304000000"
@@ -101,9 +139,15 @@ KOBC_KDCI = "https://www.kobc.or.kr/ebz/shippinginfo/kdci/gridList.do?mId=030100
 KOBC_PRICE = {   # 신조선가 mId=0401000000 · 중고선가 mId=0402000000, 건화물선 sln/ · 유조선 stn/ (2026-12-09 확인)
     ("nb", "건화물선"): "https://www.kobc.or.kr/ebz/shippinginfo/sln/gridList.do?mId=0401000000",
     ("nb", "유조선"):   "https://www.kobc.or.kr/ebz/shippinginfo/stn/gridList.do?mId=0401000000",
-    ("sh", "건화물선"): "https://www.kobc.or.kr/ebz/shippinginfo/sln/gridList.do?mId=0402000000",
-    ("sh", "유조선"):   "https://www.kobc.or.kr/ebz/shippinginfo/stn/gridList.do?mId=0402000000",
+    ("sh", "건화물선"): "https://www.kobc.or.kr/ebz/shippinginfo/slo/gridList.do?mId=0402000000",
+    ("sh", "유조선"):   "https://www.kobc.or.kr/ebz/shippinginfo/sto/gridList.do?mId=0402000000",
 }
+KOBC_ALT = {("sh", "유조선"): ["https://www.kobc.or.kr/ebz/shippinginfo/slo/gridList.do?mId=0402000000&tab=tanker",
+                             "https://www.kobc.or.kr/ebz/shippinginfo/stn/gridList.do?mId=0402000000"]}
+# 과거 이력 요청용 날짜 파라미터 후보(첫 성공 조합을 status.json 에 기록해 다음 실행부터 바로 사용)
+KOBC_DATE_PARAMS = [("sDate", "eDate"), ("startDate", "endDate"), ("strtDt", "endDt"), ("searchStartDate", "searchEndDate"), ("fromDate", "toDate"), ("startDt", "endDt")]
+KOBC_DATE_FMTS = ["%Y-%m-%d", "%Y%m%d"]
+KOBC_HIST_START = dt.date(2015, 1, 1)
 DATE_RE = re.compile(r"(\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})")
 
 def _num(s):
@@ -122,7 +166,8 @@ def _walk_json(obj, found):
 def parse_kobc(raw, tag):
     """응답이 JSON이든 HTML 표든 {'composite': [[date,v],…], 'sub': {열이름: [[date,v],…]}} 로 정규화.
        첫 연동 때 형식이 다르면 status.json 의 raw 조각을 보고 보정."""
-    raw = raw.strip(); RAW_SNIPPETS[tag] = raw[:1200]
+    raw = raw.strip()
+    ti = raw.find("<table"); RAW_SNIPPETS[tag] = raw[ti:ti + 1500] if ti >= 0 else raw[:1200]
     out = {"composite": [], "sub": {}}
     if raw[:1] in "[{":
         found = []; _walk_json(json.loads(raw), found)
@@ -154,8 +199,35 @@ def parse_kobc(raw, tag):
     for k in list(out["sub"]): out["sub"][k] = [list(x) for x in sorted({d: v for d, v in out["sub"][k]}.items())]
     return out
 
+def kobc_forms(raw):
+    """페이지의 폼 입력 이름(진단용)"""
+    names = re.findall(r"<(?:input|select)[^>]+name=[\"']([^\"']+)", raw, re.I)
+    acts = re.findall(r"<form[^>]+action=[\"']([^\"']+)", raw, re.I)
+    return {"inputs": sorted(set(names))[:40], "actions": acts[:5]}
+
 def kobc(url, tag):
-    return parse_kobc(get(url, as_json=False), tag)
+    raw = get(url, as_json=False, tries=2)
+    base = parse_kobc(raw, tag)
+    RAW_SNIPPETS[tag + "_form"] = json.dumps(kobc_forms(raw), ensure_ascii=False)
+    # 과거 이력: 직전 실행에서 성공한 파라미터 조합 우선, 없으면 후보 탐색
+    best, best_combo = base, None
+    combos = []
+    known = (PREV_STATUS.get("kobc_params") or {}).get(tag)
+    if known: combos.append(tuple(known))
+    for a, b in KOBC_DATE_PARAMS:
+        for f in KOBC_DATE_FMTS:
+            if (a, b, f) not in combos: combos.append((a, b, f))
+    for a, b, f in combos[: (1 if known else 8)]:
+        try:
+            q = urllib.parse.urlencode({a: KOBC_HIST_START.strftime(f), b: TODAY.strftime(f)})
+            d = parse_kobc(get(url + "&" + q, as_json=False), tag + "_hist")
+            if len(d["composite"]) > len(best["composite"]) + 2:
+                best, best_combo = d, [a, b, f]
+                if len(d["composite"]) > 50: break
+        except Exception: continue
+    if best_combo: KOBC_PARAMS_FOUND[tag] = best_combo
+    best["_n_default"] = len(base["composite"])
+    return best
 
 def routes(d):
     """운임지수: 첫 열(종합)을 뺀 항로·선형별 시계열"""
@@ -184,11 +256,22 @@ def load_prev():
     try: return json.load(open(OUT, encoding="utf-8"))
     except Exception: return {}
 
+def merge_series(prev, new):
+    """직전 시계열과 합집합(날짜 기준, 새 값 우선) — 페이지가 최근 몇 주만 주는 출처도 실행을 거듭하며 이력이 쌓임"""
+    m = {d: v for d, v in (prev or [])}; m.update({d: v for d, v in (new or [])})
+    return [list(x) for x in sorted(m.items())]
+
 def attempt(key, fn, build):
     """fn() 으로 자료를 받고 build(data) 로 화면 항목을 만든다. 실패하면 직전 값 유지(stale)."""
     try:
         data = fn(); item = build(data)
         if not item.get("series"): raise RuntimeError("수신 자료 없음(0건)")
+        prev = (PREV.get("ind") or {}).get(key) or {}
+        if prev.get("series") and prev.get("mode") in ("auto", "stale", None):
+            item["series"] = merge_series(prev["series"], item["series"])
+            if item.get("sub") and prev.get("sub"):
+                for k2, v2 in prev["sub"].items():
+                    if k2 in item["sub"]: item["sub"][k2] = merge_series(v2, item["sub"][k2])
         mark(key, item["series"]); return item
     except Exception as e:
         prev = (PREV.get("ind") or {}).get(key)
@@ -198,18 +281,27 @@ def attempt(key, fn, build):
         mark(key, error=f"{type(e).__name__}: {e}", note="표시 안 됨"); return None
 
 def main():
-    global PREV
+    global PREV, PREV_STATUS
     PREV = load_prev()
+    try: PREV_STATUS = json.load(open(STATUS, encoding="utf-8"))
+    except Exception: PREV_STATUS = {}
     manual = json.load(open(MANUAL, encoding="utf-8")) if os.path.exists(MANUAL) else {}
     I = {}
 
     # --- 한국 금리 · 환율
-    I["bok"] = attempt("bok", lambda: ecos_series("722Y001", "0101000"),
-                       lambda s: ind("한국 기준금리", "%", "D", "step", s, "한국은행 ECOS", 2, note="금융통화위원회 결정"))
+    def bok_src():
+        try: return ("한국은행 ECOS", ecos_series("722Y001", "0101000"))
+        except Exception as e:
+            STATUS_ROWS["bok_ecos"] = {"ok": False, "n": 0, "last": None, "error": f"ECOS 실패 → BIS 대체: {type(e).__name__}: {e}"[:300], "note": None}
+            return ("BIS 중앙은행 정책금리(한국)", bis_policy_rate_kr())
+    I["bok"] = attempt("bok", bok_src, lambda p: ind("한국 기준금리", "%", "D", "step", p[1], p[0], 2, note="금융통화위원회 결정"))
     I["kdb1y"] = attempt("kdb1y", lambda: ecos_series("817Y002", ecos_find(ecos_items("817Y002"), "산금채", "1년")),
                          lambda s: ind("산금채 1년", "%", "D", "line", s, "한국은행 ECOS 시장금리(일별)", 3))
     def usd():
-        s = ecos_series("731Y001", "0000001")
+        try: s = ecos_series("731Y001", "0000001"); src_note = None
+        except Exception as e:
+            STATUS_ROWS["usdkrw_ecos"] = {"ok": False, "n": 0, "last": None, "error": f"ECOS 실패 → FRED DEXKOUS 대체: {type(e).__name__}: {e}"[:300], "note": None}
+            s = fred("DEXKOUS")
         try:
             ex = exim_usd()
             if ex and (not s or s[-1][0] < ex["date"]): s.append([ex["date"], ex["deal"]])
@@ -242,6 +334,14 @@ def main():
     def price(kind, typ, key, label, short):
         def fn():
             d = kobc(KOBC_PRICE[(kind, typ)], key)
+            if kind == "sh" and I.get("nb_" + ("bulk" if typ == "건화물선" else "tank")):
+                nb = I["nb_" + ("bulk" if typ == "건화물선" else "tank")]["series"]
+                if d["composite"] and [x for x in d["composite"] if x in nb] == d["composite"]:
+                    for alt in KOBC_ALT.get((kind, typ), []):
+                        try:
+                            d2 = kobc(alt, key + "_alt")
+                            if d2["composite"] and d2["composite"] != d["composite"]: d = d2; break
+                        except Exception: continue
             subs = d["sub"] or ({"대표": d["composite"]} if d["composite"] else {})
             m = manual.get(key) or {}
             if not subs and m.get("series"): subs = {m.get("lead", "대표"): m["series"]}
@@ -255,6 +355,10 @@ def main():
     I["nb_tank"] = price("nb", "유조선", "nb_tank", "유조선 신조선가", "신조 유조선")
     I["sh_bulk"] = price("sh", "건화물선", "sh_bulk", "건화물선 중고선가", "중고 건화물선")
     I["sh_tank"] = price("sh", "유조선", "sh_tank", "유조선 중고선가", "중고 유조선")
+
+    for a, b in (("nb_bulk", "sh_bulk"), ("nb_tank", "sh_tank")):
+        if I.get(a) and I.get(b) and I[a]["series"] == I[b]["series"]:
+            I[b] = None; mark(b, error="중고선가 페이지가 신조선가와 동일한 자료를 반환 — 페이지 주소 확인 필요(status raw 참조)")
 
     # --- 연료
     I["brent"] = attempt("brent", lambda: fred("DCOILBRENTEU"), lambda s: ind("Brent 유가", "USD/bbl", "D", "line", s, "FRED DCOILBRENTEU (EIA)", 2))
@@ -276,7 +380,7 @@ def main():
         json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     ok = sum(1 for r in STATUS_ROWS.values() if r["ok"]); total = len(STATUS_ROWS)
     status = {"run_at": NOW.strftime("%Y-%m-%dT%H:%M+09:00"), "written": bool(I), "indicators": len(I), "ok": ok, "total": total,
-              "rows": STATUS_ROWS, "raw": RAW_SNIPPETS, "keys_present": {"ECOS_KEY": bool(ECOS_KEY), "FRED_KEY": bool(FRED_KEY), "EXIM_KEY": bool(EXIM_KEY)}}
+              "rows": STATUS_ROWS, "raw": RAW_SNIPPETS, "kobc_params": {**(PREV_STATUS.get("kobc_params") or {}), **KOBC_PARAMS_FOUND}, "keys_present": {"ECOS_KEY": bool(ECOS_KEY), "FRED_KEY": bool(FRED_KEY), "EXIM_KEY": bool(EXIM_KEY)}}
     json.dump(status, open(STATUS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # GitHub Actions 요약(Actions 화면에서 바로 보임)
     lines = [f"## 해운금융정보 수집 결과 — {status['run_at']}", "", f"- 지표 {len(I)}개 기록 · 항목 성공 {ok}/{total}", "", "| 항목 | 결과 | 건수 | 최신일 | 비고 |", "|---|---|---|---|---|"]
