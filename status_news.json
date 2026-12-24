@@ -1,9 +1,9 @@
 {
- "run_at": "2026-12-24T13:30+09:00",
+ "run_at": "2026-12-24T18:47+09:00",
  "via": "API HUB",
- "calls": 21,
- "articles_today": 171,
- "stories": 137,
+ "calls": 30,
+ "articles_today": 449,
+ "stories": 357,
  "shown": 20,
  "ok": true
 }
