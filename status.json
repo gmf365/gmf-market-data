@@ -1,29 +1,29 @@
 {
- "run_at": "2026-12-24T13:29+09:00",
+ "run_at": "2026-12-25T08:01+09:00",
  "written": true,
  "indicators": 15,
- "ok": 16,
+ "ok": 15,
  "total": 16,
  "rows": {
   "bok": {
    "ok": true,
-   "n": 9851,
-   "last": "2026-12-21",
+   "n": 9852,
+   "last": "2026-12-22",
    "error": null,
    "note": null
   },
   "kdb1y": {
    "ok": true,
-   "n": 5757,
-   "last": "2026-12-23",
+   "n": 5758,
+   "last": "2026-12-24",
    "error": null,
    "note": null
   },
   "usdkrw_today": {
-   "ok": true,
-   "n": 1,
-   "last": "2026-12-24",
-   "error": null,
+   "ok": false,
+   "n": 0,
+   "last": null,
+   "error": "당일 고시 전(11시 이전) 또는 휴일",
    "note": "수출입은행 당일 고시"
   },
   "usdkrw": {
@@ -35,36 +35,36 @@
   },
   "fed": {
    "ok": true,
-   "n": 6582,
-   "last": "2026-12-23",
+   "n": 6583,
+   "last": "2026-12-24",
    "error": null,
    "note": null
   },
   "sofr": {
    "ok": true,
-   "n": 2179,
-   "last": "2026-12-22",
+   "n": 2180,
+   "last": "2026-12-23",
    "error": null,
    "note": null
   },
   "sofr30": {
    "ok": true,
-   "n": 1702,
-   "last": "2026-12-23",
+   "n": 1703,
+   "last": "2026-12-24",
    "error": null,
    "note": null
   },
   "sofr90": {
    "ok": true,
-   "n": 1702,
-   "last": "2026-12-23",
+   "n": 1703,
+   "last": "2026-12-24",
    "error": null,
    "note": null
   },
   "sofr180": {
    "ok": true,
-   "n": 1702,
-   "last": "2026-12-23",
+   "n": 1703,
+   "last": "2026-12-24",
    "error": null,
    "note": null
   },
@@ -77,8 +77,8 @@
   },
   "kdci": {
    "ok": true,
-   "n": 2871,
-   "last": "2026-12-23",
+   "n": 2872,
+   "last": "2026-12-24",
    "error": null,
    "note": null
   },
@@ -123,10 +123,10 @@
   "kcci_form": "{\"inputs\": [\"eDay\", \"mId\", \"regBtn\", \"researchContent\", \"researchPoint\", \"sDay\", \"siteCode\", \"sources\"], \"actions\": [\"/ebz/shippinginfo/timeseries/gridList.do?mId=0304000000\", \"/ebz/shippinginfo/satisfaction/voteSatis.do\"]}",
   "kcci_links": "[\"https://www.kobc.or.kr/ebz/shippinginfo/kcci/gridList.do?mId=0304000000\", \"https://www.kobc.or.kr/ebz/shippinginfo/timeseries/gridList.do?mId=0304000000\"]",
   "kcci_hist": "<table class=\"TbCommon\">\n\t\t\t\t\t\t<caption class=\"screen-hide\">컨테이너선운임지수 - Timeseries & Graphs 목록으로 Date, KCCI, Mainlane, KUWI, KUEI, KNEI, KMDI, Non-Mainlane, KMEI, KAUI, KLEI, KLWI, KSAI, KWAI, Intra Asia, KCI, KJI, KSEI 항목별 순서대로 안내하는 표입니다.</caption>\n\t\t\t\t\t\t<colgroup>\n\t\t\t\t\t\t\t<col class=\"wato\" span=\"15\">\n\t\t\t\t\t\t</colgroup>\n\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t<th rowspan=\"2\" scope=\"col\">Date</th>\n\t\t\t\t\t\t\t\t<th rowspan=\"2\">KCCI</th>\n\t\t\t\t\t\t\t\t<th colspan=\"4\" class=\"col\">Mainlane</th>\n\t\t\t\t\t\t\t\t<th colspan=\"6\" class=\"col\">Non-Mainlane</th>\n\t\t\t\t\t\t\t\t<th colspan=\"3\" class=\"col\">Intra  Asia</th>\t\t\n\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t\t<tr>\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<!-- 목록 -->\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KUWI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KUEI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KNEI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KMDI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KMEI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KAUI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KLEI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KLWI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KSAI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KWAI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KCI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KJI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KSEI</th>\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t</thead>\n\t\t\t\t\t\t<tbody>\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t2026-12-21\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t",
-  "kdci": "<table class=\"TbCommon\">\n\t\t\t\t\t\t<caption class=\"screen-hide\">건화물선운임지수- KOBC DRY BULK INDEX 목록으로 Date, KDCI, CAPE, PANAMAX, SUPRAMAX, HANDY 항목별 순서대로 안내하는 표입니다.</caption>\n\t\t\t\t\t\t<colgroup>\n\t\t\t\t\t\t\t<col class=\"wato\" span=\"6\">\n\t\t\t\t\t\t</colgroup>\n\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t<th scope=\"col\" >Date</th>\n\n\t\t\t\t\t\t\t\t<!-- KDCI, 각 지수코드 평균 산출 리스트 -->\n\t\t\t\t\t\t\t\t<th scope=\"col\">KDCI</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">CAPE</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">PANAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">SUPRAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">HANDY</th>\n\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t</thead>\n\t\t\t\t\t\t<tbody>\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t2026-12-23\n\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t31,281\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t52,764\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t22,175\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</",
+  "kdci": "<table class=\"TbCommon\">\n\t\t\t\t\t\t<caption class=\"screen-hide\">건화물선운임지수- KOBC DRY BULK INDEX 목록으로 Date, KDCI, CAPE, PANAMAX, SUPRAMAX, HANDY 항목별 순서대로 안내하는 표입니다.</caption>\n\t\t\t\t\t\t<colgroup>\n\t\t\t\t\t\t\t<col class=\"wato\" span=\"6\">\n\t\t\t\t\t\t</colgroup>\n\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t<th scope=\"col\" >Date</th>\n\n\t\t\t\t\t\t\t\t<!-- KDCI, 각 지수코드 평균 산출 리스트 -->\n\t\t\t\t\t\t\t\t<th scope=\"col\">KDCI</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">CAPE</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">PANAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">SUPRAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">HANDY</th>\n\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t</thead>\n\t\t\t\t\t\t<tbody>\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t2026-12-24\n\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t30,943\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t52,546\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t21,832\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</",
   "kdci_form": "{\"inputs\": [\"eDay\", \"mId\", \"orignlFileNm\", \"page\", \"regBtn\", \"researchContent\", \"researchPoint\", \"sDay\", \"siteCode\", \"sources\", \"streFileNm\"], \"actions\": [\"/ebz/shippinginfo/kdci/gridList.do?mId=0301000000\", \"/ebz/cmm/fms/contentFileDown.do\", \"/ebz/shippinginfo/satisfaction/voteSatis.do\"]}",
   "kdci_links": "[\"https://www.kobc.or.kr/ebz/shippinginfo/kdci/gridList.do?mId=0301000000\", \"https://www.kobc.or.kr/ebz/shippinginfo/cape/gridList.do?mId=0301000000\", \"https://www.kobc.or.kr/ebz/shippinginfo/panamax/gridList.do?mId=0301000000\", \"https://www.kobc.or.kr/ebz/shippinginfo/supramax/gridList.do?mId=0301000000\", \"https://www.kobc.or.kr/ebz/shippinginfo/handy/gridList.do?mId=0301000000\"]",
-  "kdci_hist": "<table class=\"TbCommon\">\n\t\t\t\t\t\t<caption class=\"screen-hide\">건화물선운임지수- KOBC DRY BULK INDEX 목록으로 Date, KDCI, CAPE, PANAMAX, SUPRAMAX, HANDY 항목별 순서대로 안내하는 표입니다.</caption>\n\t\t\t\t\t\t<colgroup>\n\t\t\t\t\t\t\t<col class=\"wato\" span=\"6\">\n\t\t\t\t\t\t</colgroup>\n\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t<th scope=\"col\" >Date</th>\n\n\t\t\t\t\t\t\t\t<!-- KDCI, 각 지수코드 평균 산출 리스트 -->\n\t\t\t\t\t\t\t\t<th scope=\"col\">KDCI</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">CAPE</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">PANAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">SUPRAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">HANDY</th>\n\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t</thead>\n\t\t\t\t\t\t<tbody>\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t2026-12-23\n\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t31,281\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t52,764\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t22,175\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</",
+  "kdci_hist": "<table class=\"TbCommon\">\n\t\t\t\t\t\t<caption class=\"screen-hide\">건화물선운임지수- KOBC DRY BULK INDEX 목록으로 Date, KDCI, CAPE, PANAMAX, SUPRAMAX, HANDY 항목별 순서대로 안내하는 표입니다.</caption>\n\t\t\t\t\t\t<colgroup>\n\t\t\t\t\t\t\t<col class=\"wato\" span=\"6\">\n\t\t\t\t\t\t</colgroup>\n\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t<th scope=\"col\" >Date</th>\n\n\t\t\t\t\t\t\t\t<!-- KDCI, 각 지수코드 평균 산출 리스트 -->\n\t\t\t\t\t\t\t\t<th scope=\"col\">KDCI</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">CAPE</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">PANAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">SUPRAMAX</th>\n\t\t\t\t\t\t\t\t<th scope=\"col\">HANDY</th>\n\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t</thead>\n\t\t\t\t\t\t<tbody>\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t2026-12-24\n\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t30,943\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t52,546\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t21,832\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</",
   "nb_bulk": "<table class=\"TbCommon\">\n\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n                                <caption class=\"screen-hide\">신조선가 BULKER 목록 Date, CAPE(180K), KAMSARMAX(82K), ULTRAMAX(64K), HANDY(33K) 항목별 순서대로 안내하는 표입니다.</caption>\n                            \n\t\t\t\t\t\t\t\n\n                            \n\t\t\t\t\t\t\t\n\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t<colgroup>\n\t\t\t\t\t\t\t<col class=\"wato\" span=\"5\">\n\t\t\t\t\t\t</colgroup>\n\t\t\t\t\t\t<thead>\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">Date</th>\n\n\t\t\t\t\t\t\t\t\t\t<!-- 용선 목록 -->\n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">CAPE(180K)\n\t\t\t\t\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">KAMSARMAX(82K)\n\t\t\t\t\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">ULTRAMAX(64K)\n\t\t\t\t\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t<th scope=\"col\">HANDY(33K)\n\t\t\t\t\t\t\t\t\t\t\t\t</th>\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t</tr>\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t</thead>\n\t\t\t\t\t\t<tbody>\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t<tr>\n\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t2026-12-17\n\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\n\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t77.29\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t<td>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t",
   "nb_bulk_form": "{\"inputs\": [\"eDay\", \"mId\", \"regBtn\", \"researchContent\", \"researchPoint\", \"sDay\", \"siteCode\", \"sources\"], \"actions\": [\"/ebz/shippinginfo/sln/gridList.do?mId=0401000000\", \"/ebz/shippinginfo/satisfaction/voteSatis.do\"]}",
   "nb_bulk_links": "[\"https://www.kobc.or.kr/ebz/shippinginfo/sln/gridList.do?mId=0401000000\", \"https://www.kobc.or.kr/ebz/shippinginfo/stn/gridList.do?mId=0401000000\"]",
