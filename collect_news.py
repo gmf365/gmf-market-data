@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-GMF 뉴스 헤드라인 수집기 v2 (2026-12-17) — 네이버 검색 API(뉴스)
-  · 2026-07-31부터 신규 키는 네이버 클라우드 플랫폼 「NAVER API HUB」에서만 발급 → 기본 호출 경로를 API HUB 로 변경
+GMF 뉴스 헤드라인 수집기 v3 (2026-12-24) — 네이버 검색 API(뉴스)
+  · 2027-01-25 16시 NAVER API HUB 검색 API 한도 변경 반영
+      display 최대 20 · start 최대 181 · sort=date 미제공 · total 최대 200 · 일 5,000건 · 초당 20건
+      → 질의당 20건씩 최대 10쪽(=200건) 나눠 받음, 정렬 파라미터 없이 호출(정확도순), 호출 간 0.15초 간격
+      → 호출 수: 질의 3개 × 최대 10쪽 = 최대 30회/실행, 하루 3회 실행 = 최대 90회 (한도 5,000의 2%)
+  · 2026-07-31부터 신규 키는 네이버 클라우드 플랫폼 「NAVER API HUB」에서만 발급 → 기본 호출 경로 API HUB
       호스트  https://naverapihub.apigw.ntruss.com/search/v1/news
       헤더    X-NCP-APIGW-API-KEY-ID / X-NCP-APIGW-API-KEY      (환경변수 NAVER_APIHUB_KEY_ID / NAVER_APIHUB_KEY)
     구 개발자센터 키(NAVER_ID / NAVER_SECRET)는 2027-06-30까지만 동작 — 둘 다 있으면 API HUB 우선
-  · 질의 해운 · 선사 · 조선소 (최신순 100건씩) → 당일(KST 0시 이후) 기사 → 제목 유사도로 묶음 → 화제성 순 상위 20건
+  · 질의 해운 · 선사 · 조선소 → 당일(KST 0시 이후) 기사 → 제목 유사도로 묶음 → 화제성 순 상위 20건
   · 요약은 API가 주는 발췌문(description)만 사용, 기사 본문은 수집하지 않음(출처 표시 의무 준수)
   · 출력 news.json — 홈페이지가 열릴 때 읽음.  예약: 매일 12:00 · 18:00 KST (.github/workflows/collect.yml)
 """
-import os, re, json, html, difflib, datetime as dt, urllib.request, urllib.parse, traceback
+import os, re, json, html, time, difflib, datetime as dt, urllib.request, urllib.parse, traceback
 from email.utils import parsedate_to_datetime
 
 HUB_ID = os.environ.get("NAVER_APIHUB_KEY_ID", "").strip(); HUB_KEY = os.environ.get("NAVER_APIHUB_KEY", "").strip()
@@ -19,6 +23,9 @@ NOW = dt.datetime.now(KST)
 DAY_START = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
 QUERIES = ["해운", "선사", "조선소"]
 TOP_N = 20
+PAGE = 20          # 2027-01-25부터 display 최대 20
+MAX_PAGES = 10     # start 1·21·…·181 (최대 181) → 질의당 최대 200건
+GAP = 0.15         # 호출 간격(초) — 초당 20건 한도 대비 여유
 KEYWORDS = ["해운", "선사", "조선소", "조선", "선박", "컨테이너", "벌크", "탱커", "LNG선", "용선", "운임", "수주", "신조", "중고선",
             "HMM", "팬오션", "대한해운", "KSS해운", "흥아해운", "장금상선", "고려해운", "SM상선", "해진공", "해양진흥공사", "선박금융", "항만", "해수부", "해양수산부",
             "HD현대", "한화오션", "삼성중공업", "현대미포", "HJ중공업", "대선조선", "케이조선", "머스크", "MSC", "CMA", "하파크", "ONE", "에버그린"]
@@ -33,8 +40,8 @@ MEDIA = {
 }
 OUT = "news.json"; STATUS = "status_news.json"
 
-def naver(query, start=1, display=100):
-    params = {"query": query, "display": display, "start": start, "sort": "date"}
+def naver(query, start=1, display=PAGE):
+    params = {"query": query, "display": display, "start": start}          # sort 미지정(정확도순) — 2027-01-25부터 sort=date 미제공
     if HUB_ID and HUB_KEY:
         url = "https://naverapihub.apigw.ntruss.com/search/v1/news?" + urllib.parse.urlencode(dict(params, format="json"))
         headers = {"X-NCP-APIGW-API-KEY-ID": HUB_ID, "X-NCP-APIGW-API-KEY": HUB_KEY}; via = "API HUB"
@@ -43,11 +50,27 @@ def naver(query, start=1, display=100):
         headers = {"X-Naver-Client-Id": DEV_ID, "X-Naver-Client-Secret": DEV_SECRET}; via = "개발자센터(2027-06-30 종료)"
     else:
         raise RuntimeError("네이버 키 없음: NAVER_APIHUB_KEY_ID / NAVER_APIHUB_KEY 를 등록하세요")
-    req = urllib.request.Request(url, headers=dict(headers, **{"User-Agent": "GMF-news/2.0 (corporate website; project@globalmarifin.com)"}))
+    req = urllib.request.Request(url, headers=dict(headers, **{"User-Agent": "GMF-news/3.0 (corporate website; project@globalmarifin.com)"}))
     with urllib.request.urlopen(req, timeout=30) as r:
         body = json.loads(r.read().decode("utf-8"))
     if "errorCode" in body: raise RuntimeError(f"네이버 {body.get('errorCode')}: {body.get('errorMessage')}")
     return body.get("items", []), via
+
+def naver_all(query):
+    """질의 1개를 20건씩 최대 10쪽 받아 합침. 첫 쪽 실패는 오류, 2쪽째부터 실패하면 거기까지만 사용"""
+    items, via, calls = [], "", 0
+    for p in range(MAX_PAGES):
+        start = 1 + p * PAGE
+        if start > 181: break
+        if p: time.sleep(GAP)
+        try:
+            got, via = naver(query, start=start); calls += 1
+        except Exception:
+            if p == 0: raise
+            break
+        items.extend(got)
+        if len(got) < PAGE: break                                            # 마지막 쪽
+    return items, via, calls
 
 def clean(s): return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 def norm_title(t):
@@ -62,7 +85,7 @@ def media_of(url):
 def collect():
     seen, items, via, calls = set(), [], "", 0
     for q in QUERIES:
-        got, via = naver(q); calls += 1
+        got, via, n = naver_all(q); calls += n
         for it in got:
             link = it.get("originallink") or it.get("link"); title = clean(it.get("title")); desc = clean(it.get("description"))
             if not link or link in seen: continue
