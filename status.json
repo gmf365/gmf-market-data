@@ -1,8 +1,8 @@
 {
- "run_at": "2026-12-24T07:58+09:00",
+ "run_at": "2026-12-24T13:29+09:00",
  "written": true,
  "indicators": 15,
- "ok": 15,
+ "ok": 16,
  "total": 16,
  "rows": {
   "bok": {
@@ -20,16 +20,16 @@
    "note": null
   },
   "usdkrw_today": {
-   "ok": false,
-   "n": 0,
-   "last": null,
-   "error": "당일 고시 전(11시 이전) 또는 휴일",
+   "ok": true,
+   "n": 1,
+   "last": "2026-12-24",
+   "error": null,
    "note": "수출입은행 당일 고시"
   },
   "usdkrw": {
    "ok": true,
-   "n": 6985,
-   "last": "2026-12-23",
+   "n": 6986,
+   "last": "2026-12-24",
    "error": null,
    "note": null
   },
