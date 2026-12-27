@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-25T08:01+09:00",
+ "run_at": "2026-12-28T07:56+09:00",
  "written": true,
  "indicators": 15,
  "ok": 15,
@@ -7,8 +7,8 @@
  "rows": {
   "bok": {
    "ok": true,
-   "n": 9852,
-   "last": "2026-12-22",
+   "n": 9855,
+   "last": "2026-12-25",
    "error": null,
    "note": null
   },
@@ -35,8 +35,8 @@
   },
   "fed": {
    "ok": true,
-   "n": 6583,
-   "last": "2026-12-24",
+   "n": 6586,
+   "last": "2026-12-27",
    "error": null,
    "note": null
   },
