@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-30T07:56+09:00",
+ "run_at": "2026-12-31T07:58+09:00",
  "written": true,
  "indicators": 15,
  "ok": 15,
@@ -7,15 +7,15 @@
  "rows": {
   "bok": {
    "ok": true,
-   "n": 9857,
-   "last": "2026-12-27",
+   "n": 9858,
+   "last": "2026-12-28",
    "error": null,
    "note": null
   },
   "kdb1y": {
    "ok": true,
-   "n": 5760,
-   "last": "2026-12-29",
+   "n": 5761,
+   "last": "2026-12-30",
    "error": null,
    "note": null
   },
@@ -28,43 +28,43 @@
   },
   "usdkrw": {
    "ok": true,
-   "n": 6988,
-   "last": "2026-12-29",
+   "n": 6989,
+   "last": "2026-12-30",
    "error": null,
    "note": null
   },
   "fed": {
    "ok": true,
-   "n": 6588,
-   "last": "2026-12-29",
+   "n": 6589,
+   "last": "2026-12-30",
    "error": null,
    "note": null
   },
   "sofr": {
    "ok": true,
-   "n": 2182,
-   "last": "2026-12-28",
+   "n": 2183,
+   "last": "2026-12-29",
    "error": null,
    "note": null
   },
   "sofr30": {
    "ok": true,
-   "n": 1705,
-   "last": "2026-12-29",
+   "n": 1706,
+   "last": "2026-12-30",
    "error": null,
    "note": null
   },
   "sofr90": {
    "ok": true,
-   "n": 1705,
-   "last": "2026-12-29",
+   "n": 1706,
+   "last": "2026-12-30",
    "error": null,
    "note": null
   },
   "sofr180": {
    "ok": true,
-   "n": 1705,
-   "last": "2026-12-29",
+   "n": 1706,
+   "last": "2026-12-30",
    "error": null,
    "note": null
   },
@@ -112,8 +112,8 @@
   },
   "brent": {
    "ok": true,
-   "n": 6536,
-   "last": "2026-12-22",
+   "n": 6539,
+   "last": "2026-12-29",
    "error": null,
    "note": null
   }
